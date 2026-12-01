@@ -58,3 +58,8 @@ crashlytics-buildid.txt
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# ===== Assets tirados do jogo (ferramenta Candy Rush > 5 - Achar assets sem uso) =====
+# Fica só no seu PC: o que você tirar daqui volta a ir pro git normalmente.
+/[Aa]ssets/_SemUso/
+/[Aa]ssets/_SemUso.meta

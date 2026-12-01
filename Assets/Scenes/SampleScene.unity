@@ -18,8 +18,8 @@ RenderSettings:
   m_FogColor: {r: 0.81568635, g: 0.59607846, b: 0.8000001, a: 1}
   m_FogMode: 1
   m_FogDensity: 0.01
-  m_LinearFogStart: 60
-  m_LinearFogEnd: 70
+  m_LinearFogStart: 100
+  m_LinearFogEnd: 200
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
@@ -7121,7 +7121,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 70
+  far clip plane: 500
   field of view: 60
   orthographic: 0
   orthographic size: 5
@@ -14708,6 +14708,14 @@ MonoBehaviour:
   laneChangeSpeed: 8
   jumpHeight: 3
   gravity: -25
+  tempoDeBufferDoPulo: 0.15
+  tempoDeCoyote: 0.12
+  gravidadeNaQueda: 1.5
+  puloVariavel: 0
+  gravidadePuloCurto: 2
+  duracaoDoRolar: 0.75
+  alturaRolando: 0.5
+  velocidadeDeDescida: 30
 --- !u!143 &663538427
 CharacterController:
   m_ObjectHideFlags: 0
@@ -14747,6 +14755,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mensagem: "Ops! Voc\xEA bateu!"
   esperaParaMostrar: 0.6
+  forcaDoTremor: 0.35
+  duracaoDoTremor: 0.5
 --- !u!54 &663538429
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -31291,6 +31301,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   valor: 10
+  raioParaPegar: 2
+  alturaParaPegar: 5
 --- !u!4 &1407521637 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4325768392351652926, guid: 4804d46b12af68f449ca0033e042b657, type: 3}
@@ -32946,6 +32958,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   valor: 10
+  raioParaPegar: 2
+  alturaParaPegar: 5
 --- !u!4 &1469078029 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 518757846426478180, guid: 1a4c4077112f0b14da3323c8de0c7628, type: 3}
@@ -40071,6 +40085,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   valor: 10
+  raioParaPegar: 2
+  alturaParaPegar: 5
 --- !u!4 &1803839153 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3627744151775195504, guid: dd1ba6dcba2c3934394e44602714046f, type: 3}
@@ -46766,6 +46782,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   valor: 10
+  raioParaPegar: 2
+  alturaParaPegar: 5
 --- !u!1 &2102815229
 GameObject:
   m_ObjectHideFlags: 0
