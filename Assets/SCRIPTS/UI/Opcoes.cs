@@ -6,6 +6,7 @@ public static class Opcoes
 {
     const string CHAVE_VOLUME = "opcoes_volume";
     const string CHAVE_NOITE = "opcoes_modo_noite";
+    const string CHAVE_FPS = "opcoes_mostrar_fps";
 
     static Texture2D painel, botaoLargo, botaoFechar;
 
@@ -59,6 +60,14 @@ public static class Opcoes
         if (m != null) m.enabled = PlayerPrefs.GetInt(CHAVE_NOITE) == 1;
     }
 
+    // ---------- contador de FPS ----------
+
+    public static bool MostrarFPS
+    {
+        get { return PlayerPrefs.GetInt(CHAVE_FPS, 1) == 1; }   // vem ligado
+        set { PlayerPrefs.SetInt(CHAVE_FPS, value ? 1 : 0); }
+    }
+
     public static void Salvar()
     {
         PlayerPrefs.Save();
@@ -77,40 +86,40 @@ public static class Opcoes
         }
 
         bool fechar = false;
+        bool temNoite = TemModoNoite;
 
+        float bh = H * 0.085f;                    // altura dos botões liga/desliga
+        float bw = bh * 306f / 148f;
+        float linha = H * 0.11f;                  // distância entre as linhas
         float pw = Mathf.Min(W * 0.9f, H * 0.95f);
-        float ph = H * 0.62f;
+        float ph = H * 0.33f + linha * (temNoite ? 2 : 1) + H * 0.04f;
         Rect r = new Rect(W / 2f - pw / 2f, H / 2f - ph / 2f, pw, ph);
         DoceUI.Painel(r, painel);
 
-        DoceUI.Texto(new Rect(r.x, r.y + ph * 0.06f, pw, ph * 0.15f), "OPÇÕES",
+        DoceUI.Texto(new Rect(r.x, r.y + H * 0.035f, pw, H * 0.08f), "OPÇÕES",
                      Mathf.RoundToInt(H * 0.065f), Color.white, DoceUI.Chocolate, H * 0.005f);
 
         // VOLUME
         int tamTexto = Mathf.RoundToInt(H * 0.036f);
-        float y = r.y + ph * 0.27f;
-        DoceUI.Texto(new Rect(r.x, y, pw, ph * 0.1f), "VOLUME  " + Mathf.RoundToInt(Volume * 100f) + "%",
+        float y = r.y + H * 0.14f;
+        DoceUI.Texto(new Rect(r.x, y, pw, H * 0.05f), "VOLUME  " + Mathf.RoundToInt(Volume * 100f) + "%",
                      tamTexto, DoceUI.Creme, DoceUI.Chocolate, H * 0.0035f);
 
         float sw = pw * 0.62f;
-        Rect trilho = new Rect(W / 2f - sw / 2f, y + ph * 0.13f, sw, H * 0.025f);
+        Rect trilho = new Rect(W / 2f - sw / 2f, y + H * 0.075f, sw, H * 0.025f);
         float novo = Slider(trilho, Volume, H);
         if (!Mathf.Approximately(novo, Volume)) Volume = novo;
 
-        // MODO NOITE
-        if (TemModoNoite)
+        // linhas de liga/desliga: texto à esquerda, botão à direita
+        y = r.y + H * 0.3f;
+        if (temNoite)
         {
-            y = r.y + ph * 0.52f;
-            DoceUI.Texto(new Rect(r.x, y, pw, ph * 0.1f), "MODO NOITE",
-                         tamTexto, DoceUI.Creme, DoceUI.Chocolate, H * 0.0035f);
-
-            float bh = H * 0.1f;
-            float bw = bh * 306f / 148f;
             bool ligada = NoiteLigada;
-            if (DoceUI.Botao(new Rect(W / 2f - bw / 2f, y + ph * 0.13f, bw, bh), botaoLargo,
-                             ligada ? "LIGADO" : "DESLIGADO", Mathf.RoundToInt(H * 0.034f)))
-                NoiteLigada = !ligada;
+            if (LinhaLigaDesliga(r, y, bw, bh, H, "MODO NOITE", ligada)) NoiteLigada = !ligada;
+            y += linha;
         }
+        bool fps = MostrarFPS;
+        if (LinhaLigaDesliga(r, y, bw, bh, H, "MOSTRAR FPS", fps)) MostrarFPS = !fps;
 
         // botão de fechar no canto
         float fb = H * 0.1f;
@@ -121,6 +130,16 @@ public static class Opcoes
         }
 
         return fechar;
+    }
+
+    // "MODO NOITE  [LIGADO]": devolve true quando clica no botão
+    static bool LinhaLigaDesliga(Rect r, float y, float bw, float bh, float H, string texto, bool ligado)
+    {
+        float margem = r.width * 0.1f;
+        DoceUI.Texto(new Rect(r.x + margem, y, r.width * 0.5f, bh), texto,
+                     Mathf.RoundToInt(H * 0.036f), DoceUI.Creme, DoceUI.Chocolate, H * 0.0035f, TextAnchor.MiddleLeft);
+        return DoceUI.Botao(new Rect(r.xMax - margem - bw, y, bw, bh), botaoLargo,
+                            ligado ? "LIGADO" : "DESLIGADO", Mathf.RoundToInt(H * 0.03f));
     }
 
     // Uma barrinha de doce que dá pra arrastar com o mouse (de 0 a 1).

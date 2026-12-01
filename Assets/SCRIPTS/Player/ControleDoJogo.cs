@@ -47,6 +47,7 @@ public class ControleDoJogo : MonoBehaviour
     static void AoCarregarCena(Scene cena, LoadSceneMode modo)
     {
         if (modo != LoadSceneMode.Single) return;
+        if (Object.FindFirstObjectByType<TelaDeCarregamento>() != null) return;   // na tela de carregamento não precisa
         new GameObject("ControleDoJogo").AddComponent<ControleDoJogo>();
     }
 

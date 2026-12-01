@@ -87,18 +87,18 @@ public static class FerramentasToddynho
 
     static readonly string[] prefabsDeObstaculo =
     {
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/cakechocolatewithtop.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/cakewhite.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/cakechocolate.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/icecreamChocowithtop.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/icecreamStrawberrywithtop.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/icecreamvanillawithtop.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/macaron.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/pancakeall.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/candy.prefab",
-        "Assets/Alexproxy/Sweet Gummy Candies/Prefabs/Gummy Large.prefab",
-        "Assets/Alexproxy/Sweet Gummy Candies/Prefabs/Gummy Cube (1).prefab",
-        "Assets/Alexproxy/Sweet Gummy Candies/Prefabs/Gummy Cube (3).prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/cakechocolatewithtop.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/cakewhite.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/cakechocolate.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/icecreamChocowithtop.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/icecreamStrawberrywithtop.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/icecreamvanillawithtop.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/macaron.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/pancakeall.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/candy.prefab",
+        "Assets/IMPORT/Alexproxy/Sweet Gummy Candies/Prefabs/Gummy Large.prefab",
+        "Assets/IMPORT/Alexproxy/Sweet Gummy Candies/Prefabs/Gummy Cube (1).prefab",
+        "Assets/IMPORT/Alexproxy/Sweet Gummy Candies/Prefabs/Gummy Cube (3).prefab",
     };
 
     const float alturaDoObstaculo = 2f;    // dá pra pular por cima
@@ -249,12 +249,12 @@ public static class FerramentasToddynho
 
     static readonly string[] prefabsDeSushi =
     {
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/SushisMaguro.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/SushisSalmon.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/SushisEggSingle.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/SushisRoundMaguro.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/SushisRoundsalmon.prefab",
-        "Assets/Styloo/3D Food Asset Pack/Prefabs/SushisRoundEgg.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/SushisMaguro.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/SushisSalmon.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/SushisEggSingle.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/SushisRoundMaguro.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/SushisRoundsalmon.prefab",
+        "Assets/IMPORT/Styloo/3D Food Asset Pack/Prefabs/SushisRoundEgg.prefab",
     };
 
     const float tamanhoDoSushi = 1.1f;     // tamanho do sushi
