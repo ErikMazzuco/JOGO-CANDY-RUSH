@@ -1,22 +1,54 @@
 
 using UnityEngine;
 
+// Sushi coletável (versão do Erik).
+// Antes ele dependia só do trigger (OnTriggerEnter), que às vezes não dispara
+// quando o Toddynho passa rápido. Agora ele também confere a distância até o
+// jogador a cada frame (igual ao SushiColetavel), então sempre é pego.
 public class Coletavel : MonoBehaviour
 {
     public int valor = 10;
+    public float raioParaPegar = 2f;     // quão perto o Toddynho precisa passar
+    public float alturaParaPegar = 5f;   // diferença de altura máxima
 
-    private void OnTriggerEnter(Collider other)
+    Transform jogador;
+    bool pego;
+
+    void Start()
     {
-        if (other.CompareTag("Player"))
-        {
-            Pontuacao pontuacao =
-                FindObjectOfType<Pontuacao>();
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        if (p != null) jogador = p.transform;
+    }
 
-            if (pontuacao != null)
-            {
-                pontuacao.AdicionarPontos(valor);
-                Destroy(gameObject);
-            }
-        }
+    void Update()
+    {
+        if (pego || jogador == null) return;
+
+        Vector3 diferenca = jogador.position - transform.position;
+        float alturaDiferente = Mathf.Abs(diferenca.y);
+        diferenca.y = 0f; // olha só a distância "no chão"
+
+        if (diferenca.magnitude < raioParaPegar && alturaDiferente < alturaParaPegar)
+            Pegar();
+    }
+
+    // continua funcionando pelo trigger também, se ele disparar
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player") || other.GetComponentInParent<RunnerController>() != null)
+            Pegar();
+    }
+
+    void Pegar()
+    {
+        if (pego) return;
+        pego = true;
+
+        // soma os pontos se existir o texto de PONTOS na cena (não é obrigatório)
+        Pontuacao pontuacao = Object.FindFirstObjectByType<Pontuacao>();
+        if (pontuacao != null) pontuacao.AdicionarPontos(valor);
+
+        // some sempre; o GerenciadorDeSushis percebe que sumiu e conta no placar
+        Destroy(gameObject);
     }
 }

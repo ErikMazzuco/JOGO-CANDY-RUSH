@@ -1,10 +1,60 @@
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Bb]uild/
-[Bb]uilds/
-[Ll]ogs/
-[Uu]ser[Ss]ettings/
-[Mm]emoryCaptures/
-[Rr]ecordings/
+# ===== Pastas que a Unity gera sozinha (nunca vão pro git) =====
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Os .meta destas pastas também não
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# ===== Arquivos de projeto do Visual Studio / VS Code / Rider =====
+# (a Unity recria tudo isso ao abrir o projeto)
 .vs/
+.idea/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# ===== Lixo de crash e relatórios =====
+sysinfo.txt
+mono_crash.*
+crashlytics-buildid.txt
+
+# ===== Builds e pacotes exportados =====
+# (o .exe vai nas Releases do GitHub, não no repositório)
+*.apk
+*.aab
+*.unitypackage
+*.unitypackage.meta
+*.app
+*.exe
+*.zip
+
+# ===== Sistema operacional =====
+.DS_Store
+Thumbs.db
+Desktop.ini
