@@ -1,9 +1,11 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
-// Deixa o jogo de noite e assustador quando você aperta Play.
-// Pra voltar pro dia, é só desmarcar a caixinha deste script no Inspector.
-// (Ele só muda as coisas enquanto o jogo roda: a cena salva continua de dia.)
+// Deixa o jogo de noite e assustador.
+// Agora dá pra ligar e desligar com o jogo rodando (menu de Opções):
+// quando liga, ele guarda como estava o dia; quando desliga, devolve tudo.
+// Na cena, a caixinha deste script diz como o jogo começa na primeira vez;
+// depois disso vale o que o jogador escolheu nas Opções.
 public class ModoNoite : MonoBehaviour
 {
     [Header("Lua")]
@@ -42,9 +44,45 @@ public class ModoNoite : MonoBehaviour
     float[] sorteio;
     float proximoRelampago;
     float inicioDoRelampago = -10f;
+    GameObject objetoLanterna;
+    bool aplicado;
 
-    void Start()
+    // como estava o "dia", pra devolver quando desligar
+    Material ceuDoDia;
+    AmbientMode modoAmbienteDoDia;
+    Color ambienteDoDia, ambienteMeioDoDia, ambienteChaoDoDia;
+    float intensidadeAmbienteDoDia;
+    bool neblinaDoDia;
+    FogMode modoNeblinaDoDia;
+    Color corNeblinaDoDia;
+    float densidadeNeblinaDoDia;
+    Light solDoDia;
+    Color corDoSol;
+    float forcaDoSol;
+    Quaternion rotacaoDoSol;
+
+    bool pendente;
+
+    // Aplica no primeiro frame (e não no OnEnable), pra cena já estar
+    // toda carregada quando ele procurar o jogador e as luzes.
+    void OnEnable()
     {
+        pendente = true;
+    }
+
+    void OnDisable()
+    {
+        pendente = false;
+        Desfazer();
+    }
+
+    void Aplicar()
+    {
+        if (aplicado) return;
+        aplicado = true;
+
+        GuardarODia();
+
         Vector3 direcaoDaLua = Quaternion.Euler(-alturaDaLua, 0f, 0f) * Vector3.forward; // na frente do Toddynho
 
         // 1) céu de noite (com lua e estrelas)
@@ -69,6 +107,7 @@ public class ModoNoite : MonoBehaviour
 
         // 4) o "sol" vira lua; as outras luzes do mapa vão piscar
         System.Collections.Generic.List<Light> pontos = new System.Collections.Generic.List<Light>();
+        lua = null;
         foreach (Light l in Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
         {
             if (l.type == LightType.Directional && lua == null) lua = l;
@@ -76,6 +115,10 @@ public class ModoNoite : MonoBehaviour
         }
         if (lua != null)
         {
+            corDoSol = lua.color;
+            forcaDoSol = lua.intensity;
+            rotacaoDoSol = lua.transform.rotation;
+
             lua.color = corDaLua;
             lua.intensity = forcaDaLua;
             lua.transform.rotation = Quaternion.LookRotation(-direcaoDaLua);
@@ -98,6 +141,57 @@ public class ModoNoite : MonoBehaviour
         proximoRelampago = Time.unscaledTime + Random.Range(tempoMinimoEntreRelampagos, tempoMaximoEntreRelampagos);
     }
 
+    void GuardarODia()
+    {
+        ceuDoDia = RenderSettings.skybox;
+        modoAmbienteDoDia = RenderSettings.ambientMode;
+        ambienteDoDia = RenderSettings.ambientSkyColor;
+        ambienteMeioDoDia = RenderSettings.ambientEquatorColor;
+        ambienteChaoDoDia = RenderSettings.ambientGroundColor;
+        intensidadeAmbienteDoDia = RenderSettings.ambientIntensity;
+        neblinaDoDia = RenderSettings.fog;
+        modoNeblinaDoDia = RenderSettings.fogMode;
+        corNeblinaDoDia = RenderSettings.fogColor;
+        densidadeNeblinaDoDia = RenderSettings.fogDensity;
+        solDoDia = RenderSettings.sun;
+    }
+
+    void Desfazer()
+    {
+        if (!aplicado) return;
+        aplicado = false;
+
+        RenderSettings.skybox = ceuDoDia;
+        RenderSettings.ambientMode = modoAmbienteDoDia;
+        RenderSettings.ambientSkyColor = ambienteDoDia;
+        RenderSettings.ambientEquatorColor = ambienteMeioDoDia;
+        RenderSettings.ambientGroundColor = ambienteChaoDoDia;
+        RenderSettings.ambientIntensity = intensidadeAmbienteDoDia;
+        RenderSettings.fog = neblinaDoDia;
+        RenderSettings.fogMode = modoNeblinaDoDia;
+        RenderSettings.fogColor = corNeblinaDoDia;
+        RenderSettings.fogDensity = densidadeNeblinaDoDia;
+        RenderSettings.sun = solDoDia;
+
+        if (lua != null)
+        {
+            lua.color = corDoSol;
+            lua.intensity = forcaDoSol;
+            lua.transform.rotation = rotacaoDoSol;
+        }
+
+        if (luzesDoMapa != null)
+        {
+            for (int i = 0; i < luzesDoMapa.Length; i++)
+                if (luzesDoMapa[i] != null) luzesDoMapa[i].intensity = forcaOriginal[i];
+        }
+
+        if (objetoLanterna != null) Destroy(objetoLanterna);
+        objetoLanterna = null;
+
+        DynamicGI.UpdateEnvironment();
+    }
+
     void CriarLanterna()
     {
         GameObject jogador = GameObject.FindGameObjectWithTag("Player");
@@ -105,12 +199,12 @@ public class ModoNoite : MonoBehaviour
 
         // a lanterna fica na frente do Toddynho, na altura da "mão",
         // apontando pra frente e um pouco pra baixo (igual farol de carro)
-        GameObject go = new GameObject("Lanterna");
-        go.transform.position = jogador.transform.position + Vector3.up * alturaDaLanterna + Vector3.forward * 0.5f;
-        go.transform.rotation = Quaternion.Euler(inclinacaoDaLanterna, 0f, 0f); // olhando pra frente (+Z)
-        go.transform.SetParent(jogador.transform, true);
+        objetoLanterna = new GameObject("Lanterna");
+        objetoLanterna.transform.position = jogador.transform.position + Vector3.up * alturaDaLanterna + Vector3.forward * 0.5f;
+        objetoLanterna.transform.rotation = Quaternion.Euler(inclinacaoDaLanterna, 0f, 0f); // olhando pra frente (+Z)
+        objetoLanterna.transform.SetParent(jogador.transform, true);
 
-        Light luz = go.AddComponent<Light>();
+        Light luz = objetoLanterna.AddComponent<Light>();
         luz.type = LightType.Spot;            // spot = luz em formato de cone, como lanterna
         luz.color = corDaLanterna;
         luz.intensity = forcaDaLanterna;
@@ -122,6 +216,12 @@ public class ModoNoite : MonoBehaviour
 
     void Update()
     {
+        if (pendente)
+        {
+            pendente = false;
+            Aplicar();
+        }
+
         float t = Time.unscaledTime;
 
         // luzes do mapa tremendo, como vela

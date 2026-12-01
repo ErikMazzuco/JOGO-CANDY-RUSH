@@ -30,9 +30,14 @@ public static class DoceUI
         return Resources.Load<Texture2D>("CandyUI/" + nome);
     }
 
+    // Um estilo só, reaproveitado (antes criava um novo a cada texto, todo frame,
+    // o que gerava lixo de memória e podia dar travadinhas).
+    static GUIStyle estiloCache;
+
     public static GUIStyle Estilo(int tamanho, TextAnchor alinhamento)
     {
-        GUIStyle s = new GUIStyle(GUI.skin.label);
+        if (estiloCache == null) estiloCache = new GUIStyle(GUI.skin.label);
+        GUIStyle s = estiloCache;
         if (Fonte != null) s.font = Fonte;
         s.fontSize = Mathf.Max(1, tamanho);
         s.alignment = alinhamento;
@@ -116,6 +121,12 @@ public static class DoceUI
         t.SetPixel(0, 0, c);
         t.Apply();
         return t;
+    }
+
+    // retângulo de cor sólida com cantos arredondados (barrinhas, bolinhas)
+    public static void Arredondado(Rect r, Color cor, float raio)
+    {
+        GUI.DrawTexture(r, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, cor, 0f, raio);
     }
 
     // painel com bordas arredondadas que estica sem deformar os cantos

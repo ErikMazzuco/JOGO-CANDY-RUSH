@@ -49,6 +49,10 @@ public class SushiColetavel : MonoBehaviour
             pego = true;
             horaQuePegou = Time.time;
             GerenciadorDeSushis.Pegou();
+
+            // estourinho de brilho + tremidinha bem leve
+            Efeitos.Explosao(transform.position, new Color(1f, 0.6f, 0.45f), Color.white, 14, 4f, 0.25f);
+            Efeitos.Tremer(0.04f, 0.12f);
         }
     }
 }

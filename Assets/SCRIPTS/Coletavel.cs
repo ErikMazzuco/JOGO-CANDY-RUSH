@@ -48,6 +48,10 @@ public class Coletavel : MonoBehaviour
         Pontuacao pontuacao = Object.FindFirstObjectByType<Pontuacao>();
         if (pontuacao != null) pontuacao.AdicionarPontos(valor);
 
+        // estourinho de brilho + tremidinha bem leve
+        Efeitos.Explosao(transform.position, new Color(1f, 0.6f, 0.45f), Color.white, 14, 4f, 0.25f);
+        Efeitos.Tremer(0.04f, 0.12f);
+
         // some sempre; o GerenciadorDeSushis percebe que sumiu e conta no placar
         Destroy(gameObject);
     }

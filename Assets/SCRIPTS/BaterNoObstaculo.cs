@@ -1,15 +1,20 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-// Vai no Toddynho. Quando ele bate de frente num obstáculo, ele para
-// e aparece a telinha "Ops! Você bateu!" com os botões de jogar de novo e menu.
+// Vai no Toddynho. Quando ele bate de frente num obstáculo, ele para,
+// a câmera treme, voam pedaços de doce e aparece a telinha "Ops! Você bateu!".
 public class BaterNoObstaculo : MonoBehaviour
 {
     public string mensagem = "Ops! Você bateu!";
     public float esperaParaMostrar = 0.6f;   // um tempinho antes da telinha aparecer
 
+    [Header("Efeitos da batida")]
+    public float forcaDoTremor = 0.35f;
+    public float duracaoDoTremor = 0.5f;
+
     bool bateu = false;
     float horaDaBatida;
+    int sushisPegos;
+    bool recordeNovo;
     Texture2D escurecer, painel, botaoDeNovo, botaoMenu;
 
     void Awake()
@@ -24,6 +29,7 @@ public class BaterNoObstaculo : MonoBehaviour
     void OnControllerColliderHit(ControllerColliderHit hit)
     {
         if (bateu) return;
+        if (ControleDoJogo.EstadoAtual == ControleDoJogo.Estado.Fim) return;   // já cruzou a chegada
         Obstaculo obstaculo = hit.collider.GetComponentInParent<Obstaculo>();
         if (obstaculo == null) return;          // não é obstáculo
         if (hit.normal.y > 0.7f) return;        // pisou em cima dele (pulou): tudo bem
@@ -32,6 +38,16 @@ public class BaterNoObstaculo : MonoBehaviour
         horaDaBatida = Time.unscaledTime;
         Debug.Log("Toddynho bateu em: " + obstaculo.name);
 
+        ControleDoJogo.FimDeJogo();
+        sushisPegos = GerenciadorDeSushis.Pegos;
+        recordeNovo = Recordes.RegistrarSushis(sushisPegos);
+
+        // tremor + pedaços de doce voando
+        Efeitos.Tremer(forcaDoTremor, duracaoDoTremor);
+        Vector3 ponto = hit.point + Vector3.up * 0.5f;
+        Efeitos.Explosao(ponto, DoceUI.Chocolate, new Color(1f, 0.5f, 0.78f), 35, 7f, 0.45f);
+        Efeitos.Explosao(ponto, DoceUI.Creme, Color.white, 20, 5f, 0.3f);
+
         // desliga os outros scripts do Toddynho (ele para de correr)
         foreach (MonoBehaviour m in GetComponents<MonoBehaviour>())
             if (m != this) m.enabled = false;
@@ -39,34 +55,6 @@ public class BaterNoObstaculo : MonoBehaviour
         // trava o corpo para ele não cair pelo chão
         Rigidbody corpo = GetComponent<Rigidbody>();
         if (corpo != null) corpo.isKinematic = true;
-    }
-
-    void JogarDeNovo()
-    {
-        Recarregar();
-    }
-
-    void VoltarProMenu()
-    {
-        TelaInicial.jogoComecou = false;
-        Recarregar();
-    }
-
-    void Recarregar()
-    {
-        Time.timeScale = 1f;
-        Scene cena = SceneManager.GetActiveScene();
-        if (cena.buildIndex >= 0)
-        {
-            SceneManager.LoadScene(cena.buildIndex);
-        }
-        else
-        {
-#if UNITY_EDITOR
-            UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(
-                cena.path, new LoadSceneParameters(LoadSceneMode.Single));
-#endif
-        }
     }
 
     void OnGUI()
@@ -89,7 +77,7 @@ public class BaterNoObstaculo : MonoBehaviour
         if (e.type == EventType.KeyDown && (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter))
         {
             e.Use();
-            JogarDeNovo();
+            ControleDoJogo.Reiniciar(false);
             return;
         }
 
@@ -100,17 +88,23 @@ public class BaterNoObstaculo : MonoBehaviour
         float escala = 0.85f + 0.15f * Mathf.Sin(entrada * Mathf.PI * 0.5f);
 
         float pw = Mathf.Min(W * 0.9f, H * 0.9f) * escala;
-        float ph = H * 0.5f * escala;
+        float ph = H * 0.58f * escala;
         Rect r = new Rect(W / 2f - pw / 2f, H / 2f - ph / 2f, pw, ph);
         DoceUI.Painel(r, painel);
 
-        DoceUI.Texto(new Rect(r.x, r.y + ph * 0.1f, pw, ph * 0.25f), mensagem,
+        DoceUI.Texto(new Rect(r.x, r.y + ph * 0.08f, pw, ph * 0.22f), mensagem,
                      Mathf.RoundToInt(H * 0.075f * escala), Color.white, DoceUI.Chocolate, H * 0.006f);
+
+        // sushis desta corrida e recorde
+        string linha = "Sushis: " + sushisPegos + "   |   Recorde: " + Recordes.MelhorSushis;
+        DoceUI.Texto(new Rect(r.x, r.y + ph * 0.32f, pw, ph * 0.1f), linha,
+                     Mathf.RoundToInt(H * 0.032f * escala), DoceUI.Creme, DoceUI.Chocolate, H * 0.003f);
+        if (recordeNovo) GerenciadorDeSushis.DesenharSeloDeRecorde(r, H, escala);
 
         float b = H * 0.14f * escala;
         float y = r.y + ph * 0.48f;
-        if (DoceUI.Botao(new Rect(W / 2f - b - H * 0.03f, y, b, b), botaoDeNovo)) JogarDeNovo();
-        if (DoceUI.Botao(new Rect(W / 2f + H * 0.03f, y, b, b), botaoMenu)) VoltarProMenu();
+        if (DoceUI.Botao(new Rect(W / 2f - b - H * 0.03f, y, b, b), botaoDeNovo)) ControleDoJogo.Reiniciar(false);
+        if (DoceUI.Botao(new Rect(W / 2f + H * 0.03f, y, b, b), botaoMenu)) ControleDoJogo.Reiniciar(true);
 
         int tl = Mathf.RoundToInt(H * 0.03f * escala);
         DoceUI.Texto(new Rect(W / 2f - b - H * 0.03f - b * 0.5f, y + b, b * 2f, H * 0.05f), "tentar novamente",

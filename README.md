@@ -14,9 +14,12 @@ O jogador pode se movimentar entre três faixas, pular obstáculos e explorar um
 
 | Tecla | Ação |
 |---|---|
-| **A** | Mover para a faixa da esquerda |
-| **D** | Mover para a faixa da direita |
-| **Espaço** | Pular |
+| **A** / **←** | Mover para a faixa da esquerda |
+| **D** / **→** | Mover para a faixa da direita |
+| **Espaço** / **W** / **↑** | Pular |
+| **S** / **↓** | Rolar / abaixar (no ar, desce rápido) |
+| **ESC** / **P** | Pausar |
+| **Enter** | Começar / jogar de novo |
 
 ## ✨ Funcionalidades
 
@@ -27,6 +30,14 @@ O jogador pode se movimentar entre três faixas, pular obstáculos e explorar um
 - Coleta de itens espalhados pelo cenário.
 - Sistema de pontuação baseado nos itens coletados.
 - Cenário 3D temático de doces.
+- Contagem regressiva "3, 2, 1, VAI!" antes de cada corrida.
+- Pausa com continuar, reiniciar, opções e menu.
+- Rolar/abaixar para passar por baixo de obstáculos.
+- Pulo responsivo (buffer de pulo, *coyote time* e queda mais rápida).
+- Cronômetro e barra de progresso até a linha de chegada.
+- Recordes salvos no PC (mais sushis e melhor tempo).
+- Efeitos de partículas e tremor de câmera ao pegar sushis e ao bater.
+- Menu de opções com volume e modo noite.
 
 ## 🛠️ Tecnologias utilizadas
 

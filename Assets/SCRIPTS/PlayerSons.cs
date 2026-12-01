@@ -8,13 +8,14 @@ public class PlayerSons : MonoBehaviour
     public AudioClip somPulo;
     public AudioClip somLateral;
 
+    // se faltar o AudioSource ou o som, simplesmente não toca (em vez de dar erro)
     public void TocarPulo()
     {
-        audioSource.PlayOneShot(somPulo);
+        if (audioSource != null && somPulo != null) audioSource.PlayOneShot(somPulo);
     }
 
     public void TocarLateral()
     {
-        audioSource.PlayOneShot(somLateral);
+        if (audioSource != null && somLateral != null) audioSource.PlayOneShot(somLateral);
     }
 }

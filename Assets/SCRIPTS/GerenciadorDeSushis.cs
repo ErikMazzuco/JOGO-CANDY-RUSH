@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 // Conta os sushis, mostra o placar e, na linha de chegada,
 // diz se ganhou (pegou todos) ou perdeu (faltou algum).
+// Também salva os recordes (mais sushis e melhor tempo).
 public class GerenciadorDeSushis : MonoBehaviour
 {
     public float zDaChegada = 600f;          // onde fica a linha de chegada
@@ -21,12 +21,19 @@ public class GerenciadorDeSushis : MonoBehaviour
 
     static GerenciadorDeSushis atual;
 
+    // outros scripts (barra de progresso, tela de batida) leem daqui
+    public static float ZDaChegada { get { return atual != null ? atual.zDaChegada : 0f; } }
+    public static int Pegos { get { return atual != null ? atual.pegos : 0; } }
+    public static int Total { get { return atual != null ? atual.total : 0; } }
+
     int total;
     int pegos;
     float horaUltimoSushi = -10f;
     bool acabou;
     bool ganhou;
     float horaDoFim;
+    float tempoFinal;
+    bool recordeDeSushis, recordeDeTempo;
 
     Transform jogador;
     List<Coletavel> sushisDoErik;   // os sushis do Erik (script Coletavel) também contam
@@ -107,6 +114,7 @@ public class GerenciadorDeSushis : MonoBehaviour
         }
 
         if (acabou || jogador == null) return;
+        if (ControleDoJogo.EstadoAtual == ControleDoJogo.Estado.Fim) return;   // já bateu
         if (jogador.position.z >= zDaChegada) Terminar();
     }
 
@@ -116,28 +124,24 @@ public class GerenciadorDeSushis : MonoBehaviour
         ganhou = pegos >= total;
         horaDoFim = Time.unscaledTime;
 
+        // para o cronômetro e guarda os recordes
+        tempoFinal = ControleDoJogo.Tempo;
+        ControleDoJogo.FimDeJogo();
+        recordeDeSushis = Recordes.RegistrarSushis(pegos);
+        if (ganhou) recordeDeTempo = Recordes.RegistrarTempo(tempoFinal);
+
+        // confete de comemoração
+        if (ganhou)
+        {
+            Vector3 frente = jogador.position + Vector3.up * 2f + Vector3.forward * 3f;
+            Efeitos.Explosao(frente, new Color(1f, 0.45f, 0.75f), new Color(1f, 0.95f, 0.6f), 60, 10f, 0.5f);
+            Efeitos.Explosao(frente, new Color(0.55f, 0.85f, 1f), Color.white, 40, 8f, 0.4f);
+        }
+
         // para o Toddynho
         foreach (MonoBehaviour m in jogador.GetComponents<MonoBehaviour>()) m.enabled = false;
         Rigidbody corpo = jogador.GetComponent<Rigidbody>();
         if (corpo != null) corpo.isKinematic = true;
-    }
-
-    void Recarregar(bool voltarProMenu)
-    {
-        if (voltarProMenu) TelaInicial.jogoComecou = false;
-        Time.timeScale = 1f;
-        Scene cena = SceneManager.GetActiveScene();
-        if (cena.buildIndex >= 0)
-        {
-            SceneManager.LoadScene(cena.buildIndex);
-        }
-        else
-        {
-#if UNITY_EDITOR
-            UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(
-                cena.path, new LoadSceneParameters(LoadSceneMode.Single));
-#endif
-        }
     }
 
     void OnGUI()
@@ -145,7 +149,7 @@ public class GerenciadorDeSushis : MonoBehaviour
         float W = Screen.width, H = Screen.height;
 
         // placar fixo no topo da tela (some só enquanto a tela inicial está aberta)
-        if (!esconderPlacar && !acabou && Time.timeScale > 0f)
+        if (!esconderPlacar && !acabou && ControleDoJogo.MostrarHUD)
         {
             float pulo = Mathf.Clamp01(1f - (Time.unscaledTime - horaUltimoSushi) * 4f); // "pulinho" quando pega
             float placaW = H * 0.42f, placaH = H * 0.11f;
@@ -162,7 +166,7 @@ public class GerenciadorDeSushis : MonoBehaviour
         if (e.type == EventType.KeyDown && (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter))
         {
             e.Use();
-            Recarregar(false);
+            ControleDoJogo.Reiniciar(false);
             return;
         }
 
@@ -172,7 +176,7 @@ public class GerenciadorDeSushis : MonoBehaviour
         float escala = 0.85f + 0.15f * Mathf.Sin(entrada * Mathf.PI * 0.5f);
 
         float pw = Mathf.Min(W * 0.9f, H * 0.95f) * escala;
-        float ph = H * 0.6f * escala;
+        float ph = H * 0.72f * escala;
         Rect r = new Rect(W / 2f - pw / 2f, H / 2f - ph / 2f, pw, ph);
         DoceUI.Painel(r, painel);
 
@@ -181,20 +185,47 @@ public class GerenciadorDeSushis : MonoBehaviour
             ? "Você pegou todos os " + total + " sushis!"
             : (total - pegos == 1 ? "Faltou 1 sushi..." : "Faltaram " + (total - pegos) + " sushis...");
 
-        DoceUI.Texto(new Rect(r.x, r.y + ph * 0.08f, pw, ph * 0.22f), titulo,
+        DoceUI.Texto(new Rect(r.x, r.y + ph * 0.06f, pw, ph * 0.18f), titulo,
                      Mathf.RoundToInt(H * 0.085f * escala), Color.white, DoceUI.Chocolate, H * 0.006f);
-        DoceUI.Texto(new Rect(r.x, r.y + ph * 0.3f, pw, ph * 0.12f), detalhe,
+        DoceUI.Texto(new Rect(r.x, r.y + ph * 0.25f, pw, ph * 0.1f), detalhe,
                      Mathf.RoundToInt(H * 0.04f * escala), DoceUI.Creme, DoceUI.Chocolate, H * 0.0035f);
 
+        // tempo e recordes
+        string linhaTempo = "TEMPO  " + Recordes.Formatar(tempoFinal);
+        string linhaRecorde = Recordes.TemTempo
+            ? "Recorde: " + Recordes.Formatar(Recordes.MelhorTempo) + "   |   mais sushis: " + Recordes.MelhorSushis
+            : "Recorde de sushis: " + Recordes.MelhorSushis + "  (pegue todos pra marcar tempo!)";
+        DoceUI.Texto(new Rect(r.x, r.y + ph * 0.36f, pw, ph * 0.08f), linhaTempo,
+                     Mathf.RoundToInt(H * 0.038f * escala), Color.white, DoceUI.Chocolate, H * 0.0035f);
+        DoceUI.Texto(new Rect(r.x, r.y + ph * 0.44f, pw, ph * 0.06f), linhaRecorde,
+                     Mathf.RoundToInt(H * 0.026f * escala), DoceUI.Creme, DoceUI.Chocolate, H * 0.0025f);
+
+        if (recordeDeTempo || recordeDeSushis)
+            DesenharSeloDeRecorde(r, H, escala);
+
         float b = H * 0.13f * escala;
-        float y = r.y + ph * 0.5f;
-        if (DoceUI.Botao(new Rect(W / 2f - b - H * 0.03f, y, b, b), botaoDeNovo)) Recarregar(false);
-        if (DoceUI.Botao(new Rect(W / 2f + H * 0.03f, y, b, b), botaoMenu)) Recarregar(true);
+        float y = r.y + ph * 0.56f;
+        if (DoceUI.Botao(new Rect(W / 2f - b - H * 0.03f, y, b, b), botaoDeNovo)) ControleDoJogo.Reiniciar(false);
+        if (DoceUI.Botao(new Rect(W / 2f + H * 0.03f, y, b, b), botaoMenu)) ControleDoJogo.Reiniciar(true);
 
         int tl = Mathf.RoundToInt(H * 0.03f * escala);
         DoceUI.Texto(new Rect(W / 2f - b - H * 0.03f - b * 0.5f, y + b, b * 2f, H * 0.05f),
                      ganhou ? "jogar de novo" : "tentar novamente", tl, DoceUI.Creme, DoceUI.Chocolate, H * 0.0025f);
         DoceUI.Texto(new Rect(W / 2f + H * 0.03f - b * 0.5f, y + b, b * 2f, H * 0.05f), "menu",
                      tl, DoceUI.Creme, DoceUI.Chocolate, H * 0.0025f);
+    }
+
+    // selo "NOVO RECORDE!" inclinado e pulsando no canto do painel
+    public static void DesenharSeloDeRecorde(Rect painel, float H, float escala)
+    {
+        float t = Time.unscaledTime;
+        float pulso = 1f + 0.08f * Mathf.Sin(t * 6f);
+        Vector2 centro = new Vector2(painel.xMax - painel.width * 0.12f, painel.y + painel.height * 0.06f);
+
+        Matrix4x4 antes = GUI.matrix;
+        GUIUtility.RotateAroundPivot(12f, centro);
+        DoceUI.Texto(new Rect(centro.x - H * 0.25f, centro.y - H * 0.04f, H * 0.5f, H * 0.08f), "NOVO RECORDE!",
+                     Mathf.RoundToInt(H * 0.04f * escala * pulso), new Color(1f, 0.95f, 0.45f), DoceUI.RosaEscuro, H * 0.004f);
+        GUI.matrix = antes;
     }
 }
