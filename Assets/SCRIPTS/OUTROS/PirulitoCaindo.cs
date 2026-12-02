@@ -8,6 +8,12 @@ public class PirulitoCaindo : MonoBehaviour
     public float aceleracao = 200f;         // quanto maior, mais rápido cai
     public float centroDaPistaX = 45.3f;    // o meio da pista, pra ele cair pra dentro dela
 
+    [Header("Sorteio (cada partida é diferente)")]
+    public bool sortear = true;
+    [Range(0f, 1f)] public float chanceDeCair = 0.65f;   // de cada 100 partidas, cai em ~65
+    public float distanciaMinima = 18f;                  // a distância pra cair também é sorteada
+    public float distanciaMaxima = 40f;
+
     bool caindo = false;
     bool terminou = false;
     float anguloAtual = 0f;
@@ -21,6 +27,12 @@ public class PirulitoCaindo : MonoBehaviour
 
     void Start()
     {
+        if (sortear)
+        {
+            distanciaParaCair = Random.Range(distanciaMinima, distanciaMaxima);
+            if (Random.value > chanceDeCair) terminou = true;   // nessa partida ele fica de pé
+        }
+
         if (toddynho == null)
         {
             GameObject p = GameObject.FindGameObjectWithTag("Player");

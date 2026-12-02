@@ -70,6 +70,9 @@ public class ControleDoJogo : MonoBehaviour
             zInicial = jogador.position.z;
         }
 
+        // a lula com a cor do personagem escolhido
+        Personagens.AplicarNoJogador();
+
         // a câmera que treme e acompanha o "rolar"
         Camera cam = Camera.main;
         if (cam != null && cam.GetComponent<CameraDoJogo>() == null)

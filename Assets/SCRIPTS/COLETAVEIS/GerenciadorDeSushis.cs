@@ -155,7 +155,7 @@ public class GerenciadorDeSushis : MonoBehaviour
             float placaW = H * 0.42f, placaH = H * 0.11f;
             Rect fundo = DoceUI.Escalar(new Rect(W / 2f - placaW / 2f, H * 0.02f, placaW, placaH), 1f + 0.12f * pulo);
             DoceUI.Texto(new Rect(fundo.x, fundo.y - fundo.height * 0.04f, fundo.width, fundo.height),
-                         "SUSHIS  " + pegos + " / " + total,
+                         Personagens.Atual.coletavelPlural + "  " + pegos + " / " + total,
                          Mathf.RoundToInt(H * 0.045f * (1f + 0.15f * pulo)), Color.white, DoceUI.Chocolate, H * 0.004f);
         }
 
@@ -182,8 +182,8 @@ public class GerenciadorDeSushis : MonoBehaviour
 
         string titulo = ganhou ? textoGanhou : textoPerdeu;
         string detalhe = ganhou
-            ? "Você pegou todos os " + total + " sushis!"
-            : (total - pegos == 1 ? "Faltou 1 sushi..." : "Faltaram " + (total - pegos) + " sushis...");
+            ? "Você pegou todos os " + total + " " + Personagens.Atual.coletavelPlural.ToLower() + "!"
+            : (total - pegos == 1 ? "Faltou 1..." : "Faltaram " + (total - pegos) + " " + Personagens.Atual.coletavelPlural.ToLower() + "...");
 
         DoceUI.Texto(new Rect(r.x, r.y + ph * 0.06f, pw, ph * 0.18f), titulo,
                      Mathf.RoundToInt(H * 0.085f * escala), Color.white, DoceUI.Chocolate, H * 0.006f);
@@ -193,8 +193,8 @@ public class GerenciadorDeSushis : MonoBehaviour
         // tempo e recordes
         string linhaTempo = "TEMPO  " + Recordes.Formatar(tempoFinal);
         string linhaRecorde = Recordes.TemTempo
-            ? "Recorde: " + Recordes.Formatar(Recordes.MelhorTempo) + "   |   mais sushis: " + Recordes.MelhorSushis
-            : "Recorde de sushis: " + Recordes.MelhorSushis + "  (pegue todos pra marcar tempo!)";
+            ? "Recorde: " + Recordes.Formatar(Recordes.MelhorTempo) + "   |   mais doces: " + Recordes.MelhorSushis
+            : "Recorde de doces: " + Recordes.MelhorSushis + "  (pegue todos pra marcar tempo!)";
         DoceUI.Texto(new Rect(r.x, r.y + ph * 0.36f, pw, ph * 0.08f), linhaTempo,
                      Mathf.RoundToInt(H * 0.038f * escala), Color.white, DoceUI.Chocolate, H * 0.0035f);
         DoceUI.Texto(new Rect(r.x, r.y + ph * 0.44f, pw, ph * 0.06f), linhaRecorde,

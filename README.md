@@ -38,6 +38,12 @@ O jogador pode se movimentar entre três faixas, pular obstáculos e explorar um
 - Recordes salvos no PC (mais sushis e melhor tempo).
 - Efeitos de partículas e tremor de câmera ao pegar sushis e ao bater.
 - Menu de opções com volume e modo noite.
+- Pista sorteada a cada partida: obstáculos e coletáveis em lugares diferentes.
+- Novos obstáculos: portal de bengala (rolar), fileira baixa (pular) e doce que anda.
+- Doces caindo do céu (com sombra de aviso) e pirulitos que tombam sorteados.
+- Dificuldade crescente: fileiras mais próximas e velocidade subindo com o tempo.
+- Escolha de personagem: Lula Uva, Morango, Menta e Mirtilo, cada uma com seu doce (sushis, balas, cookies, donuts).
+- Otimização: LOD com imagens para objetos distantes, luzes e terreno mais leves, tela de carregamento.
 
 ## 🛠️ Tecnologias utilizadas
 

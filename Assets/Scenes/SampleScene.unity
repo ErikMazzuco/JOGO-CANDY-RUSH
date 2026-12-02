@@ -4214,6 +4214,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!4 &97253961 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 680477572637661211, guid: 286895dc0b28c7b4794f6e32d4f5a80e, type: 3}
@@ -5904,6 +5908,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &149089411
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -11407,6 +11415,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!4 &292588323 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7379555448552119699, guid: 07c81d20d2c3e4b4681bf546def34600, type: 3}
@@ -15091,6 +15103,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!4 &347669596 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2806592613354440509, guid: 9601314e09d6f5742844db810e4cd505, type: 3}
@@ -20834,6 +20850,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1001 &481564679
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29263,6 +29283,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1001 &668901659
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29519,6 +29543,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1 &673670307 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2107409826236812522, guid: a88479e8b2ee50b43900d346dc93de60, type: 3}
@@ -35678,6 +35706,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!23 &797965284 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -8778260476767964306, guid: a88479e8b2ee50b43900d346dc93de60, type: 3}
@@ -35849,6 +35881,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &802822379
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -36676,6 +36712,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1 &817444952
 GameObject:
   m_ObjectHideFlags: 0
@@ -38888,6 +38928,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &871389919
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -43413,6 +43457,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &963878668
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -51342,6 +51390,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &1135019571
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -51729,6 +51781,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!23 &1159510219 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 397939054085498590, guid: a88479e8b2ee50b43900d346dc93de60, type: 3}
@@ -58428,6 +58484,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1 &1299594679 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5347764144886421686, guid: 7ef57d5cef43ab2418acc57864cfdae8, type: 3}
@@ -58610,6 +58670,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1 &1302887694
 GameObject:
   m_ObjectHideFlags: 0
@@ -58723,6 +58787,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &1305876676
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -60146,6 +60214,108 @@ MonoBehaviour:
   velocidadeRotacao: 70
   alturaFlutuacao: 0.1
   velocidadeFlutuacao: 2
+--- !u!1 &1334716661
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1334716664}
+  - component: {fileID: 1334716663}
+  - component: {fileID: 1334716662}
+  m_Layer: 0
+  m_Name: GERADOR_DA_PISTA
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1334716662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334716661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82221dc60b2e9994cbad1e5b16f1e729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ligada: 1
+  intervaloNoComeco: 6
+  intervaloNoFim: 2.5
+  tempoDeAviso: 1.6
+  alturaDaQueda: 22
+  tamanhoDoDoce: 1.8
+--- !u!114 &1334716663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334716661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e9b32c8003136469e9ae63bd6f62c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  coletaveis:
+  - nome: Sushis (Lula Uva)
+    modelos:
+    - {fileID: 8227058450952205312, guid: 9230b272931a2cb42b46ffaf25c4be64, type: 3}
+    - {fileID: 724160499132956490, guid: f4501e7671d18eb41a18007183d24469, type: 3}
+    - {fileID: 7832045545410066811, guid: 7e3add73d811fa442b2ac101aaa2ea70, type: 3}
+    - {fileID: 9220401197740909505, guid: 31451d77844b5414ba4ad58c468e37e8, type: 3}
+    - {fileID: 5826322862101070115, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
+    - {fileID: 5046963783984198723, guid: 0851e1e951cfc3b46a1c55facd020d3d, type: 3}
+  - nome: Balas (Lula Morango)
+    modelos:
+    - {fileID: 5548780211607188946, guid: e9e59623d99cf1547b8d29726d41c1f4, type: 3}
+    - {fileID: 5347764144886421686, guid: 7ef57d5cef43ab2418acc57864cfdae8, type: 3}
+    - {fileID: 1743203814696406459, guid: ca8ff7bdefcfaf04d99773db5b014362, type: 3}
+    - {fileID: 8650766955820812702, guid: 365b0dbb3949e85448bf25a37251801e, type: 3}
+  - nome: Cookies (Lula Menta)
+    modelos:
+    - {fileID: 898801483070455006, guid: 1a4c4077112f0b14da3323c8de0c7628, type: 3}
+    - {fileID: 5986849101107965143, guid: 897cd60c803e54c4d8f56842ed3ab75e, type: 3}
+    - {fileID: 5928079230948574609, guid: 958462c7a570c0947b4e377af319a453, type: 3}
+    - {fileID: 7960473778473594633, guid: 7c66eb2c5a111e449ad710d0d0769bf8, type: 3}
+  - nome: Donuts (Lula Mirtilo)
+    modelos:
+    - {fileID: 2107409826236812522, guid: a88479e8b2ee50b43900d346dc93de60, type: 3}
+    - {fileID: -8893997550575677199, guid: 697dcdb9a49d5724b8f9f3e5d48d4768, type: 3}
+  quantidadeDeColetaveis: 0
+  chanceEmCimaDoObstaculo: 0.25
+  sortearObstaculos: 1
+  distanciaDaLargada: 45
+  espacoNoComeco: 30
+  espacoNoFim: 17
+  chanceDeDuasFaixasNoComeco: 0.15
+  chanceDeDuasFaixasNoFim: 0.5
+  chanceDeEspecialNoComeco: 0.12
+  chanceDeEspecialNoFim: 0.4
+  aumentoPorSegundo: 0.06
+  velocidadeMaxima: 16
+  meioFioDeBengala: 1
+  marcarFaixas: 1
+--- !u!4 &1334716664
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334716661}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1335345904 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4855765858481360973, guid: 5f54699b7082b5440ba2ceea154dd644, type: 3}
@@ -60185,6 +60355,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1001 &1335967866
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -61767,6 +61941,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &1363579366
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -64788,6 +64966,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1001 &1411150360
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64952,6 +65134,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &1416428172
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -65592,6 +65778,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!4 &1434041051 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 142195179638423510, guid: 604de9681e85d874096ff1db3f94c2d3, type: 3}
@@ -68034,6 +68224,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1 &1485125791
 GameObject:
   m_ObjectHideFlags: 0
@@ -68895,6 +69089,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!4 &1504534827 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3201396485853924284, guid: 2d89618b9541f54468d667f2217fdac1, type: 3}
@@ -69219,6 +69417,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &1508889745
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -69721,6 +69923,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!4 &1516333907 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -2169313255657393327, guid: f072288d3b053224687d65ccdbb889a7, type: 3}
@@ -71164,6 +71370,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!114 &1539732582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71448,6 +71658,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1001 &1547670995
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -72011,6 +72225,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &1555665120
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -72150,6 +72368,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &1562314842
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -72218,6 +72440,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!4 &1564351523 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 948690455293502814, guid: ca26d2dcf24ecbd40822aafd264de463, type: 3}
@@ -73040,6 +73266,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &1582665093
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -73216,6 +73446,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!4 &1594295680 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2446508324465467774, guid: 5f54699b7082b5440ba2ceea154dd644, type: 3}
@@ -73238,6 +73472,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &1594295684
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -73391,6 +73629,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!4 &1597852898 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4745187301563277702, guid: 9eea8e371b05a1c4a88ad5e56fe6c5a5, type: 3}
@@ -75053,6 +75295,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!23 &1627391969 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -789198292323072150, guid: 68cf42ca85de6fb49927a512b73d0f33, type: 3}
@@ -76094,6 +76340,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1 &1645439211
 GameObject:
   m_ObjectHideFlags: 0
@@ -81237,6 +81487,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &1771085404
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -82544,6 +82798,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1 &1793790375
 GameObject:
   m_ObjectHideFlags: 0
@@ -86889,6 +87147,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1 &1894092795
 GameObject:
   m_ObjectHideFlags: 0
@@ -89222,6 +89484,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!4 &1926882754 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4701249856183475274, guid: f2930e13a3ffaed44bf6c192bb21a96d, type: 3}
@@ -92003,6 +92269,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1 &1985384093 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1693505809837202722, guid: 2dae8a4273d37594b990e2d3204c414e, type: 3}
@@ -93328,6 +93598,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &2010062228
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -94813,6 +95087,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1 &2037232425 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3381774934751838922, guid: a372d4ed559cc3a4881a1c8cee66f617, type: 3}
@@ -94847,6 +95125,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1 &2037271524 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3333333948157253850, guid: e1b6c2b11f9b52f409820d498011315b, type: 3}
@@ -96620,6 +96902,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!23 &2069244396 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4809910088167410569, guid: a88479e8b2ee50b43900d346dc93de60, type: 3}
@@ -97260,6 +97546,10 @@ MonoBehaviour:
   anguloFinal: 90
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!1 &2076206729 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2995577574374234695, guid: 50c07f0df207b2449909328c362a3342, type: 3}
@@ -97860,6 +98150,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &2085249482
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -99601,6 +99895,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &2107997255
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -99819,6 +100117,10 @@ MonoBehaviour:
   anguloFinal: 85
   aceleracao: 200
   centroDaPistaX: 45.3
+  sortear: 1
+  chanceDeCair: 0.65
+  distanciaMinima: 18
+  distanciaMaxima: 40
 --- !u!64 &2110273569
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -102479,3 +102781,4 @@ SceneRoots:
   - {fileID: 1651481690}
   - {fileID: 1707158437}
   - {fileID: 420441691}
+  - {fileID: 1334716664}

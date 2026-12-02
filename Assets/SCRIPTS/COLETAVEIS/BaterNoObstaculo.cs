@@ -96,7 +96,8 @@ public class BaterNoObstaculo : MonoBehaviour
                      Mathf.RoundToInt(H * 0.075f * escala), Color.white, DoceUI.Chocolate, H * 0.006f);
 
         // sushis desta corrida e recorde
-        string linha = "Sushis: " + sushisPegos + "   |   Recorde: " + Recordes.MelhorSushis;
+        string linha = Personagens.Atual.coletavelPlural.Substring(0, 1) + Personagens.Atual.coletavelPlural.Substring(1).ToLower() +
+                       ": " + sushisPegos + "   |   Recorde: " + Recordes.MelhorSushis;
         DoceUI.Texto(new Rect(r.x, r.y + ph * 0.32f, pw, ph * 0.1f), linha,
                      Mathf.RoundToInt(H * 0.032f * escala), DoceUI.Creme, DoceUI.Chocolate, H * 0.003f);
         if (recordeNovo) GerenciadorDeSushis.DesenharSeloDeRecorde(r, H, escala);
