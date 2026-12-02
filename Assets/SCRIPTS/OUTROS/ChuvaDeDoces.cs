@@ -52,17 +52,18 @@ public class ChuvaDeDoces : MonoBehaviour
         float d = Mathf.Clamp01(Mathf.InverseLerp(g.ZInicio, g.ZChegada, jogador.position.z));
         proximo = Time.time + Mathf.Lerp(intervaloNoComeco, intervaloNoFim, d) * Random.Range(0.75f, 1.25f);
 
-        TentarSoltar(g);
+        // não achou lugar? tenta de novo daqui a pouquinho (em vez de esperar o intervalo inteiro)
+        if (!TentarSoltar(g)) proximo = Time.time + 0.4f;
     }
 
-    void TentarSoltar(GeradorDaPista g)
+    bool TentarSoltar(GeradorDaPista g)
     {
         float velocidade = corredor != null ? corredor.forwardSpeed : 8f;
         float tempoDeQueda = Mathf.Sqrt(2f * alturaDaQueda / 40f);
 
         // cai uns 2,5 a 3,5 segundos na frente do jogador: dá tempo de ver a sombra e desviar
         float z = jogador.position.z + velocidade * Random.Range(2.5f, 3.5f);
-        if (z > g.ZChegada - 15f) return;
+        if (z > g.ZChegada - 15f) return true;   // perto da chegada: não cai mais nada
 
         List<int> faixas = new List<int> { 0, 1, 2 };
         for (int i = faixas.Count - 1; i > 0; i--) { int j = Random.Range(0, i + 1); int t = faixas[i]; faixas[i] = faixas[j]; faixas[j] = t; }
@@ -72,14 +73,23 @@ public class ChuvaDeDoces : MonoBehaviour
             // não cai em cima de coletável, nem fecha a passagem junto com uma fileira
             if (!LugarSeguro(g, f, z)) continue;
             Soltar(g, f, z, tempoDeQueda);
-            return;
+            return true;
         }
+        return false;
     }
 
+    // Pode cair aqui se, junto com o que já tem perto, ainda sobrar pelo menos 1 faixa livre.
     bool LugarSeguro(GeradorDaPista g, int faixa, float z)
     {
         foreach (GeradorDaPista.Zona zona in g.zonas)
-            if (Mathf.Abs(zona.z - z) < zona.raio + 8f) return false;
+        {
+            if (Mathf.Abs(zona.z - z) > zona.raio + 5f) continue;
+            if (zona.tipo != "normal" && zona.tipo != "chuva") return false;   // portal, pular, anda, fixo
+            if (zona.bloqueada[faixa]) return false;
+            int livres = 0;
+            for (int f = 0; f < 3; f++) if (f != faixa && !zona.bloqueada[f]) livres++;
+            if (livres == 0) return false;
+        }
 
         float x = g.XDaFaixa(faixa);
         foreach (SushiColetavel s in Object.FindObjectsByType<SushiColetavel>(FindObjectsSortMode.None))

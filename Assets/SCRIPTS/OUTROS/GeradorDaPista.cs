@@ -56,6 +56,7 @@ public class GeradorDaPista : MonoBehaviour
         public float z;
         public float raio;          // ocupa de z-raio até z+raio
         public bool[] bloqueada = new bool[3];
+        public GameObject[] objetos = new GameObject[3];
         public string tipo;
     }
     public readonly List<Zona> zonas = new List<Zona>();
@@ -124,6 +125,20 @@ public class GeradorDaPista : MonoBehaviour
         // fica um pouquinho mais rápido a cada segundo
         if (corredor != null && corredor.enabled && ControleDoJogo.PodeJogar)
             corredor.forwardSpeed = Mathf.Min(corredor.forwardSpeed + aumentoPorSegundo * Time.deltaTime, velocidadeMaxima);
+    }
+
+    // quanto o chão sobe por metro ali (positivo = subida)
+    float Subida(float x, float z)
+    {
+        return (AlturaDoChao(x, z + 6f) - AlturaDoChao(x, z - 6f)) / 12f;
+    }
+
+    // Na subida o chão "vem ao encontro" da lula durante o pulo: o obstáculo precisa ser mais baixo.
+    float EscalaPelaSubida(float x, float z)
+    {
+        float subida = Subida(x, z);
+        if (subida <= 0.04f) return 1f;
+        return Mathf.Clamp(1f - (subida - 0.04f) * 5f, 0.5f, 1f);
     }
 
     float Dificuldade(float z)
@@ -249,8 +264,13 @@ public class GeradorDaPista : MonoBehaviour
         Zona zona = new Zona { z = z, raio = 2.5f, tipo = "normal" };
         for (int i = 0; i < quantas; i++)
         {
-            if (CriarCopia(MoldeSorteado(false), XDaFaixa(faixas[i]), z, 1f) != null)
+            float x = XDaFaixa(faixas[i]);
+            GameObject o = CriarCopia(MoldeSorteado(false), x, z, EscalaPelaSubida(x, z));
+            if (o != null)
+            {
                 zona.bloqueada[faixas[i]] = true;
+                zona.objetos[faixas[i]] = o;
+            }
         }
         zonas.Add(zona);
     }
@@ -262,7 +282,7 @@ public class GeradorDaPista : MonoBehaviour
         for (int f = 0; f < 3; f++)
         {
             Molde m = MoldeSorteado(false);
-            float escala = 1f / Mathf.Max(m.altura, 0.1f);   // 1 metro de altura
+            float escala = 1f / Mathf.Max(m.altura, 0.1f) * EscalaPelaSubida(XDaFaixa(f), z);   // 1 metro (menos na subida)
             if (CriarCopia(m, XDaFaixa(f), z, escala) != null) zona.bloqueada[f] = true;
         }
         zonas.Add(zona);
@@ -283,10 +303,15 @@ public class GeradorDaPista : MonoBehaviour
     // portal de bengala com uma placa de wafer: em pé bate, ROLANDO passa por baixo
     void CriarPortal(float z)
     {
-        float chao = AlturaDoChao(CentroX, z);
+        // usa o chão mais alto das 3 faixas (se o terreno for torto, ninguém fica sem espaço)
+        float chao = float.MinValue;
+        for (int f = 0; f < 3; f++)
+            for (float dz = -0.5f; dz <= 0.5f; dz += 0.5f)
+                chao = Mathf.Max(chao, AlturaDoChao(XDaFaixa(f), z + dz));
+
         float largura = LarguraDaFaixa * 3f + 1f;
-        float baixoDaPlaca = 1.3f;    // a lula rolando tem ~1 m, em pé ~2 m
-        float alturaTotal = 5f;
+        float baixoDaPlaca = AlturaDaPassagem();   // entre "lula rolando" e "lula em pé"
+        float alturaTotal = baixoDaPlaca + 3.5f;
 
         GameObject portal = new GameObject("Portal_Rolar");
         portal.transform.SetParent(grupo, false);
@@ -326,6 +351,19 @@ public class GeradorDaPista : MonoBehaviour
 
         portal.AddComponent<Obstaculo>();
         zonas.Add(new Zona { z = z, raio = 3f, tipo = "portal" });   // as faixas continuam "livres" (passa rolando)
+    }
+
+    // Mede a lula de verdade: altura em pé e altura rolando (a colisão vira uma bola
+    // quando ela achata). A placa fica no meio das duas: em pé bate, rolando passa com folga.
+    float AlturaDaPassagem()
+    {
+        CharacterController cc = corredor.GetComponent<CharacterController>();
+        if (cc == null) return 1.65f;
+        Vector3 e = corredor.transform.lossyScale;
+        float emPe = cc.height * e.y;
+        float raioRolando = cc.radius * Mathf.Max(e.x, e.z) * 1.1f;            // ela alarga 10% ao rolar
+        float rolando = Mathf.Max(cc.height * e.y * corredor.alturaRolando, raioRolando * 2f) + cc.skinWidth * 2f;
+        return (emPe + rolando) / 2f;
     }
 
     Molde MoldeSorteado(bool preferirGoma)
@@ -380,12 +418,15 @@ public class GeradorDaPista : MonoBehaviour
                     if (perto != null)
                     {
                         int f = System.Array.IndexOf(perto.bloqueada, true);
-                        if (f >= 0)
+                        // só em chão plano (na subida ou na descida o pulo fica traiçoeiro)
+                        if (f >= 0 && perto.objetos[f] != null && Mathf.Abs(Subida(XDaFaixa(f), perto.z)) < 0.03f)
                         {
+                            AbaixarObstaculo(perto.objetos[f], 1f);
+                            Physics.SyncTransforms();
                             float topo;
                             if (TopoDoObstaculo(XDaFaixa(f), perto.z, out topo))
                             {
-                                ok = CriarColetavel(new Vector3(XDaFaixa(f), topo, perto.z), true);
+                                ok = CriarColetavel(new Vector3(XDaFaixa(f), topo - 0.1f, perto.z), true);
                                 if (ok) continue;
                             }
                         }
@@ -415,6 +456,17 @@ public class GeradorDaPista : MonoBehaviour
             if (zz.tipo == "anda" || zz.tipo == "portal" || zz.bloqueada[faixa]) return false;
         }
         return true;
+    }
+
+    // encolhe o obstáculo até a altura pedida, sem tirar o pé do chão
+    static void AbaixarObstaculo(GameObject o, float altura)
+    {
+        Bounds b;
+        if (!Limites(o, out b) || b.size.y <= altura) return;
+        Vector3 pe = new Vector3(b.center.x, b.min.y, b.center.z);
+        float fator = altura / b.size.y;
+        o.transform.localScale *= fator;
+        o.transform.position = pe + (o.transform.position - pe) * fator;
     }
 
     bool TopoDoObstaculo(float x, float z, out float topo)
@@ -471,7 +523,7 @@ public class GeradorDaPista : MonoBehaviour
 
         Bounds b;
         if (!Limites(obj, out b)) return false;
-        float fator = 1.1f / Mathf.Max(b.size.x, b.size.y, b.size.z, 0.01f);   // tamanho de um sushi
+        float fator = 1.45f / Mathf.Max(b.size.x, b.size.y, b.size.z, 0.01f);  // um pouco maior que antes, pra ver melhor
         obj.transform.localScale *= fator;
         if (Limites(obj, out b)) obj.transform.position += suporte.position - b.center;
         return true;

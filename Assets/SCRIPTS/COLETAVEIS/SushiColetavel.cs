@@ -8,6 +8,12 @@ public class SushiColetavel : MonoBehaviour
     public float alturaParaPegar = 5f;    // diferença de altura máxima (menor = tem que pular pra pegar)
     public float alturaDoBalanco = 0.2f;     // quanto sobe e desce
     public float velocidadeDoBalanco = 1.5f; // quão rápido sobe e desce
+    public bool brilho = true;               // auréola brilhante atrás, pra ver de longe
+    public float tamanhoDoBrilho = 2.6f;
+
+    static Material materialDoBrilho;
+    Transform aureola;
+    Transform cameraDoJogo;
 
     Transform jogador;
     Vector3 posicaoInicial;
@@ -24,6 +30,53 @@ public class SushiColetavel : MonoBehaviour
         tamanhoInicial = transform.localScale;
         atraso = Random.Range(0f, 6f); // cada sushi balança num ritmo
         GerenciadorDeSushis.Registrar();
+        if (brilho) CriarBrilho();
+    }
+
+    // um "sol" macio atrás do doce, sempre virado pra câmera e pulsando
+    void CriarBrilho()
+    {
+        if (materialDoBrilho == null)
+        {
+            Texture2D t = new Texture2D(64, 64, TextureFormat.RGBA32, false);
+            for (int y = 0; y < 64; y++)
+                for (int x = 0; x < 64; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x, y), new Vector2(31.5f, 31.5f)) / 31.5f;
+                    float centro = Mathf.Clamp01(1f - d);
+                    float anel = Mathf.Clamp01(1f - Mathf.Abs(d - 0.72f) * 9f) * 0.6f;   // anelzinho na borda
+                    t.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(centro * centro * 0.9f + anel)));
+                }
+            t.Apply();
+            t.wrapMode = TextureWrapMode.Clamp;
+            materialDoBrilho = new Material(Shader.Find("Sprites/Default"));
+            materialDoBrilho.mainTexture = t;
+            materialDoBrilho.color = new Color(1f, 0.93f, 0.45f, 0.9f);   // amarelinho dourado
+            materialDoBrilho.renderQueue = 3100;
+        }
+
+        GameObject q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        q.name = "Brilho";
+        Destroy(q.GetComponent<Collider>());
+        q.transform.SetParent(transform, false);
+        q.transform.localScale = Vector3.one * tamanhoDoBrilho;
+        Renderer r = q.GetComponent<Renderer>();
+        r.sharedMaterial = materialDoBrilho;
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        r.receiveShadows = false;
+        aureola = q.transform;
+
+        if (Camera.main != null) cameraDoJogo = Camera.main.transform;
+    }
+
+    void LateUpdate()
+    {
+        if (aureola == null || cameraDoJogo == null) return;
+        // de frente pra câmera, um pouco atrás do doce (pra não cobrir ele)
+        aureola.rotation = cameraDoJogo.rotation;
+        aureola.position = transform.position + cameraDoJogo.forward * 0.7f;
+        float pulso = 1f + 0.12f * Mathf.Sin((Time.time + atraso) * 4f);
+        aureola.localScale = Vector3.one * tamanhoDoBrilho * pulso;
     }
 
     void Update()

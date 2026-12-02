@@ -1859,15 +1859,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 4.048965
+      value: 6.703827
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 4.048965
+      value: 6.703827
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalScale.z
-      value: 4.048965
+      value: 6.703827
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5996,6 +5996,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &149605854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7808,6 +7810,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &183135754
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7941,6 +7945,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &186061253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16551,6 +16557,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &377032211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21819,6 +21827,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &500139475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22830,6 +22840,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &527155843
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23137,15 +23149,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 4.048965
+      value: 6.703827
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 4.048965
+      value: 6.703827
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalScale.z
-      value: 4.048965
+      value: 6.703827
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -23991,6 +24003,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &557190105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31318,6 +31332,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &703152675
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32030,6 +32046,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &717709130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32095,6 +32113,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &717898464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32552,6 +32572,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &729816804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48815,15 +48837,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 4.048965
+      value: 6.703827
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 4.048965
+      value: 6.703827
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalScale.z
-      value: 4.048965
+      value: 6.703827
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -49543,15 +49565,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 4.048965
+      value: 6.703827
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 4.048965
+      value: 6.703827
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalScale.z
-      value: 4.048965
+      value: 6.703827
       objectReference: {fileID: 0}
     - target: {fileID: 6597933340781042585, guid: 3fdd6c3c7781f704d87f5e790d8f994f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -51478,6 +51500,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &1135418564
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53805,6 +53829,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &1209774582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55458,6 +55484,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &1252638181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55791,6 +55819,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &1263186772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60199,6 +60229,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &1334034492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62511,6 +62543,8 @@ MonoBehaviour:
   alturaParaPegar: 1.8
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &1372402029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63080,6 +63114,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &1381291996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70899,6 +70935,8 @@ MonoBehaviour:
   alturaParaPegar: 1.8
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &1533538331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -75638,6 +75676,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &1632234341
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84275,6 +84315,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &1832849922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87201,6 +87243,8 @@ MonoBehaviour:
   alturaParaPegar: 1.8
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &1894092798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90990,6 +91034,8 @@ MonoBehaviour:
   alturaParaPegar: 5
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &1955650948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96046,6 +96092,8 @@ MonoBehaviour:
   alturaParaPegar: 1.8
   alturaDoBalanco: 0.2
   velocidadeDoBalanco: 1.5
+  brilho: 1
+  tamanhoDoBrilho: 2.6
 --- !u!114 &2047452875
 MonoBehaviour:
   m_ObjectHideFlags: 0
